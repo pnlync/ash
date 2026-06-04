@@ -23,16 +23,27 @@ Avoid `.html` links in visible navigation.
 
 ## Future Page Framework
 
-As the site grows, avoid sharing page-specific styles through one global stylesheet. The main risk is accidentally changing one page while designing another.
+The site uses separated CSS files to avoid accidental cross-page design changes.
+
+Current CSS structure:
+
+```text
+styles/
+  global.css  # tokens, reset, body/font defaults only
+  home.css    # homepage-only styles scoped under .home-page
+```
+
+The main risk to avoid is changing one page while unintentionally changing another. Do not put page-specific styles in `global.css`.
 
 Recommended rules:
 
-1. Keep global styles limited to typography, color tokens, spacing tokens, base layout, and reusable primitives.
-2. Give each page type its own layout class, such as `topic-page`, `application-page`, `credential-page`, and `index-page`.
-3. Scope page-specific CSS under that layout class.
-4. Avoid styling bare elements globally beyond resets and typography defaults.
-5. Keep reusable components small and intentionally named.
-6. Use one directory per page with its own `index.html` until a static-site generator is introduced.
+1. Keep `global.css` limited to color tokens, type defaults, reset rules, and body-level basics.
+2. Give each page type its own body class, such as `home-page`, `topic-page`, `application-page`, or `credential-page`.
+3. Scope page-specific CSS under that body class, for example `.topic-page .article-body`.
+4. Avoid bare global selectors such as `section`, `h2`, `.card`, or `.link-list` for page design.
+5. Put each page type in its own CSS file.
+6. Keep reusable components small and intentionally named.
+7. Use one directory per page with its own `index.html` until a static-site generator is introduced.
 
 Suggested future structure:
 
@@ -40,11 +51,10 @@ Suggested future structure:
 assets/
 styles/
   global.css
-  pages/
-    index.css
-    topic.css
-    application.css
-    credential.css
+  home.css
+  topic.css
+  application.css
+  credential.css
 concepts/
   insurance-fundamentals/
     index.html
